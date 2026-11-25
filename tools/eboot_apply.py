@@ -148,13 +148,36 @@ def necesita_anclas(d, dst, off, en):
     return refs, bool(refs) or en.endswith(CON_PARAMETRO)
 
 
+def _espacios_iniciales(en, es, seps):
+    """En las listas por offset fijo el juego entra a cada opción por su primera
+    letra, saltándose los espacios con que empieza en inglés (" Pontificate"). Si
+    el español no los conserva, el juego lee desde una letra después ("ermón" en
+    vez de "Sermón", issue #3). Copia a cada tramo del español los espacios
+    iniciales de su tramo en inglés."""
+    if not seps:
+        return es
+    pat = '|'.join(re.escape(s) for s in sorted(seps))
+    ens, ess = re.split(f'({pat})', en), re.split(f'({pat})', es)
+    if len(ens) != len(ess):
+        return es
+    out = []
+    for a, b in zip(ens, ess):
+        if a in seps:
+            out.append(b)
+            continue
+        lead = len(a) - len(a.lstrip(' '))
+        out.append(' ' * lead + b.lstrip(' ') if b.strip() else b)
+    return ''.join(out)
+
+
 def colocar(r, en, es, d, dst):
     """Bytes que se escriben en el footprint del record r, con su lista de avisos.
     Primero intenta las anclas, luego los tramos de _seps_for y si nada cuadra
     rellena al final como antes. es ya debe caber completo y tener los mismos
     codigos <FFxx> que en."""
-    be, bs = encode(en), encode(es)
     seps = _seps_for(r['id'], en)
+    es = _espacios_iniciales(en, es, seps & {'<FF01>', '<FFF5>', '<FF03>'})
+    be, bs = encode(en), encode(es)
     span, avisos = None, []
     refs, anclar = necesita_anclas(d, dst, r['off'], en)
     if anclar:

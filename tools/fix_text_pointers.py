@@ -48,6 +48,10 @@ NEGOCIACION (talk/*.bin)
   en ES se toma su pareja (las secuencias se alinean con difflib, porque algunas
   traducciones cambiaron el orden de los tokens), se avanzan los mismos codigos no-espacio que en EN
   (ej. <00FF><F500>) y se saltan los espacios hasta el primer caracter.
+  El segundo u32 de la cabecera dice donde arranca una segunda tabla igual, la de
+  las listas de respuestas (las opciones que salen al hablar con el demonio). Se
+  remapea con el mismo metodo. Sin ella, las respuestas en ES se leian desde la
+  posicion del ingles y salian cortadas o vacias ("uiza sea mentira", issue #3).
 
 Uso: python3 tools/fix_text_pointers.py ISO_EN ISO_ES
      Modifica ISO_ES en sitio. Correr despues de tools/fix_jump_tables.py y
@@ -96,9 +100,8 @@ def find_sites(EN, a, b, en_t):
     return sites
 
 
-def talk_table(data):
-    """[(slot, target)] de la tabla de frases de un talk/*.bin (ver docstring)."""
-    k = int.from_bytes(data[0:4], "little")
+def _tabla_creciente(data, k):
+    """[(slot, target)] de u32 LE crecientes desde k, hasta que deja de crecer."""
     out, prev = [], 0
     while k + 4 <= len(data):
         v = int.from_bytes(data[k:k + 4], "little")
@@ -106,6 +109,19 @@ def talk_table(data):
             break
         out.append((k, v)); prev = v; k += 4
     return out
+
+
+def talk_table(data):
+    """[(slot, target)] de la tabla de frases de un talk/*.bin (ver docstring)."""
+    return _tabla_creciente(data, int.from_bytes(data[0:4], "little"))
+
+
+def talk_tables(data):
+    """Las dos tablas de un talk/*.bin: frases (cabecera +0) y listas de
+    respuestas (cabecera +4). Devuelve (frases, respuestas)."""
+    k2 = int.from_bytes(data[4:8], "little")
+    resp = _tabla_creciente(data, k2) if 8 <= k2 < len(data) else []
+    return talk_table(data), resp
 
 
 PUNTOS = b"\x00\x04\x00\x04\x00\x04\x00\x00"   # "..." seguido de un espacio
@@ -130,11 +146,18 @@ def fix_talk(EN, ES, bin_off):
     """Escrituras para la tabla de frases de un talk/*.bin."""
     import bisect, difflib
     stats = {"frases": 0, "movidas": 0, "sin_cambio": 0, "saltadas": 0}
-    table = talk_table(EN)
-    if not table:
+    frases, respuestas = talk_tables(EN)
+    if not frases:
         return [], stats
-    lo = table[-1][0] + 4                     # el texto empieza tras la tabla
-    en_t, es_t = ff_tokens(EN, lo, len(EN)), ff_tokens(ES, lo, len(ES))
+    table = frases + respuestas
+    lo = frases[-1][0] + 4                    # el texto empieza tras la tabla
+    # Los bytes de la tabla de respuestas no son texto: fuera de los tokens.
+    fuera = (respuestas[0][0], respuestas[-1][0] + 4) if respuestas else (0, 0)
+
+    def tokens(data):
+        return [i for i in ff_tokens(data, lo, len(data)) if not fuera[0] <= i < fuera[1]]
+
+    en_t, es_t = tokens(EN), tokens(ES)
     # En algunas frases la traduccion cambio el orden de los tokens; se alinean las
     # dos secuencias y solo se usan los tokens emparejados (k EN -> k ES).
     sm = difflib.SequenceMatcher(None, [EN[i + 1] for i in en_t],

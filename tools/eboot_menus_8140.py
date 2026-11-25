@@ -45,8 +45,12 @@ def to_codec(text):
             out.append(part)
             continue
         # espacio inicial de tramo: si el trozo previo termina en <FF03> o no hay previo
+        # Tras <FF0E> (abrir menú) la palabra siguiente es su parámetro, no
+        # texto: en el original es 0x0000 y tiene que quedar así. Con <8140>
+        # el juego abría un menú vacío y se congelaba al elegir "No" al
+        # confirmar el nombre (issue #3).
         lead = ""
-        if part.startswith(" ") and (not out or out[-1].upper() == "<FF03>"):
+        if part.startswith(" ") and (not out or out[-1].upper() in ("<FF03>", "<FF0E>")):
             lead, part = " ", part[1:]
         out.append(lead + part.replace(" ", "<8140>"))
     return "".join(out)
