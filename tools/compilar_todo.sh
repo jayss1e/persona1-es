@@ -43,6 +43,7 @@ python3 tools/edit_cm_menu20.py > /dev/null
 python3 tools/eboot_menus_8140.py _eboot/eb_inventory.json _eboot/trans_8140.json _eboot/trans_records.json | tail -1
 python3 tools/eboot_nombres.py _eboot/trans_nombres.tsv _eboot/trans_records.json | head -1
 python3 tools/eboot_apply.py _eboot/eboot_dec.elf _eboot/eboot_translated.elf _eboot/eb_inventory.json _eboot/trans_records.json > /dev/null
+python3 tools/eboot_listas.py
 python3 tools/eboot_le_lineas.py aplicar | tail -1
 python3 tools/eboot_le_apply.py | tail -1
 

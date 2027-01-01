@@ -1,0 +1,11 @@
+{
+ "_meta": "Listas del EBOOT en las que cada opcion tiene su propio puntero: id del record -> opciones en español, en el orden del original. Las aplica tools/eboot_listas.py, que mueve los punteros, asi que cada palabra puede ser mas larga que la inglesa mientras quepa la lista completa. Sustituyen a la entrada del mismo record en trans_records.json.",
+ "eb_02528": [
+  "Hacer magia", "Gritar", "Amenazar", "Ignorar", "Ignorar", "Regañar", "Persuadir",
+  "Intimidar", "Amenazar", "Llorar", "Seducir", "Insultar", "Invitar", "Calmar",
+  "Cantar", "Aterrar", "Presumir", "Mirar fijo", "Provocar", "Bailar", "Ironizar",
+  "Despreciar", "Sermonear", "Sobornar", "Asustar", "Charlar", "Bromear", "Coquetear",
+  "Temblar", "Mentir", "Halagar", "Suplicar", "Cantar", "Invitar", "Provocar",
+  "Persuadir"
+ ]
+}

@@ -143,6 +143,45 @@ def anclas_de(d, dst, off, en):
     return [k for k in range(1, n) if off + 2 * k in dst]
 
 
+# Codigos tras los que empieza un mensaje o una opcion.
+CIERRA_MENSAJE = ('<FF01>', '<FF02>', '<FF04>', '<FFF5>', '<FFFF>')
+
+
+def _inicios(en):
+    """Posiciones (en unidades) donde empieza un mensaje: la primera que no es
+    espacio tras un codigo de CIERRA_MENSAJE."""
+    u, out = _unidades(en), []
+    for i, x in enumerate(u):
+        if x in CIERRA_MENSAJE:
+            k = i + 1
+            while k < len(u) and u[k] == ' ':
+                k += 1
+            if k < len(u) and u[k] not in CIERRA_MENSAJE:
+                out.append(k)
+    return out
+
+
+def _align_parcial(en, es, be_len, seps, refs):
+    """Cuando _align_anclas no puede con todos los punteros, ancla los que se
+    pueda en vez de ninguno (issue #6: un solo puntero dudoso a media palabra
+    dejaba corridos todos los mensajes del record, "amundo," sin la etiqueta de
+    Mark). Primero los que apuntan a un inicio de mensaje, luego los demas inicios
+    y al final los punteros a media palabra, que suelen ser falsos positivos del
+    emparejado HI16/LO16. Devuelve (bytes o None, inicios con puntero sin anclar)."""
+    inicios = _inicios(en)
+    firmes = [k for k in refs if k in inicios]
+    resto = [k for k in inicios if k not in refs] + [k for k in refs if k not in inicios]
+    puestos, span = [], _align_anclas(en, es, be_len, seps, [])
+    if span is None:
+        return None, firmes
+    for k in firmes + resto:
+        prueba = _align_anclas(en, es, be_len, seps, puestos + [k])
+        if prueba is not None:
+            puestos.append(k)
+            span = prueba
+    return span, [k for k in firmes if k not in puestos]
+
+
 def necesita_anclas(d, dst, off, en):
     refs = anclas_de(d, dst, off, en)
     return refs, bool(refs) or en.endswith(CON_PARAMETRO)
@@ -180,9 +219,16 @@ def colocar(r, en, es, d, dst):
     be, bs = encode(en), encode(es)
     span, avisos = None, []
     refs, anclar = necesita_anclas(d, dst, r['off'], en)
-    if anclar:
-        span = _align_anclas(en, es, len(be), seps, refs)
-        if span is None:
+    if anclar or ('<FF01>' in en and '<FF02>' in en):
+        # El inicio de cada mensaje lleva a veces un espacio en inglés que el
+        # español perdió: sin él, el puntero cae una letra adentro. Se prueba con
+        # los espacios copiados y, si así ancla menos, con el texto tal cual.
+        sueltos = None
+        for texto in (_espacios_iniciales(en, es, {'<FF01>'}), es):
+            s, faltan = _align_parcial(en, texto, len(be), seps, refs)
+            if s is not None and (span is None or len(faltan) < len(sueltos)):
+                span, sueltos = s, faltan
+        if anclar and (span is None or sueltos):
             avisos.append(('ANCLA', r['id'], en[:60]))
     if span is None and seps:
         span = _align_seg(en, es, len(be), seps)   # alineacion por tramos-ancla

@@ -234,6 +234,336 @@
 "es": "¿Qué<8140>Persona<8140>tomar?",
 "budget": 24
 },
+"1985612": {
+"en": "en#5#2c2d1610143e6d9e",
+"es": "Luchar",
+"budget": 7
+},
+"1985628": {
+"en": "en#7#b37456c4530be810",
+"es": "Hablar",
+"budget": 7
+},
+"1985644": {
+"en": "en#7#0e524de0b8226a14",
+"es": "Analiza",
+"budget": 7
+},
+"1985660": {
+"en": "en#4#80446347ede53cf9",
+"es": "Formar",
+"budget": 7
+},
+"1985692": {
+"en": "en#6#b4cfe1f435f06bea",
+"es": "Huir",
+"budget": 7
+},
+"1985708": {
+"en": "en#16#0276079d79107f64",
+"es": "Combatir<8140>al<8140>enemigo",
+"budget": 27
+},
+"1985764": {
+"en": "en#24#974c9f419c352eaf",
+"es": "Negociar<8140>con<8140>el<8140>enemigo",
+"budget": 27
+},
+"1985820": {
+"en": "en#21#56e0795308c79851",
+"es": "Ver<8140>datos<8140>del<8140>enemigo",
+"budget": 27
+},
+"1985876": {
+"en": "en#22#9cb766a49490503e",
+"es": "Cambiar<8140>la<8140>formación",
+"budget": 27
+},
+"1985932": {
+"en": "en#27#4b45f2668e9048c4",
+"es": "Combatir<8140>en<8140>automático",
+"budget": 27
+},
+"1985988": {
+"en": "en#15#3fcd1da3199f1e6d",
+"es": "Intentar<8140>huir",
+"budget": 27
+},
+"1986116": {
+"en": "en#6#1b81f28b5afbfcaa",
+"es": "Ataque",
+"budget": 7
+},
+"1986132": {
+"en": "en#5#b301c10b3d0a20c4",
+"es": "Disparo",
+"budget": 7
+},
+"1986148": {
+"en": "en#5#ec9f630c8693bdec",
+"es": "Técnica",
+"budget": 7
+},
+"1986164": {
+"en": "en#7#05568bf8b6384fe3",
+"es": "Persona",
+"budget": 7
+},
+"1986180": {
+"en": "en#4#ecdda59aea5ee67d",
+"es": "Objeto",
+"budget": 7
+},
+"1986196": {
+"en": "en#5#6e66568583d15b8f",
+"es": "Defensa",
+"budget": 7
+},
+"1986212": {
+"en": "en#23#4414b7dba066f4a0",
+"es": "Atacar<8140>con<8140>tu<8140>arma",
+"budget": 27
+},
+"1986268": {
+"en": "en#20#8b4f1d0d5137fec6",
+"es": "Disparar<8140>con<8140>tu<8140>pistola",
+"budget": 27
+},
+"1986324": {
+"en": "en#26#254a92631bc522c0",
+"es": "Invocar<8140>a<8140>tu<8140>Persona",
+"budget": 27
+},
+"1986380": {
+"en": "en#22#4080ea3762851179",
+"es": "Cambiar<8140>de<8140>Persona",
+"budget": 27
+},
+"1986436": {
+"en": "en#11#4f3f937b3649f41a",
+"es": "Usar<8140>un<8140>objeto",
+"budget": 27
+},
+"1986492": {
+"en": "en#27#3a5dc48136dbafe8",
+"es": "Defenderte<8140>del<8140>enemigo",
+"budget": 27
+},
+"1986548": {
+"en": "en#20#bda27598b0783077",
+"es": "¿Con<8140>qué<8140>demonio?",
+"budget": 21
+},
+"1986592": {
+"en": "en#20#af7331949b2d3810",
+"es": "¿Quién<8140>le<8140>hablará?",
+"budget": 21
+},
+"1986636": {
+"en": "en#17#7de8eceaae270240",
+"es": "¿Qué<8140>vas<8140>a<8140>hacer?",
+"budget": 21
+},
+"1986680": {
+"en": "en#15#99d78dde3dd9d975",
+"es": "Datos<8140>demonios",
+"budget": 15
+},
+"1986712": {
+"en": "en#6#04dbfd7cb2cdb74a",
+"es": "Datos<8140>1",
+"budget": 7
+},
+"1986728": {
+"en": "en#6#26883faef2315d54",
+"es": "Datos<8140>2",
+"budget": 7
+},
+"1986744": {
+"en": "en#6#c4d36ef82c715cb2",
+"es": "Datos<8140>3",
+"budget": 7
+},
+"1986760": {
+"en": "en#6#aaf002016151dd5e",
+"es": "Datos<8140>4",
+"budget": 7
+},
+"1986776": {
+"en": "en#25#cc05e3accba80335",
+"es": "¿Usar<8140>qué<8140>formación?",
+"budget": 25
+},
+"1986844": {
+"en": "en#6#ead533685e262eab",
+"es": "Arma",
+"budget": 11
+},
+"1986868": {
+"en": "en#3#7440320b3e3c1735",
+"es": "Pistola",
+"budget": 11
+},
+"1986892": {
+"en": "en#5#6e66568583d15b8f",
+"es": "Defensa",
+"budget": 11
+},
+"1986940": {
+"en": "en#25#4ecebb5ce69e44aa",
+"es": "Atacar<8140>siempre<8140>con<8140>arma",
+"budget": 31
+},
+"1987004": {
+"en": "en#22#51d84b7b5c5313ef",
+"es": "Disparar<8140>siempre",
+"budget": 31
+},
+"1987068": {
+"en": "en#12#7e1ea4d89376809e",
+"es": "Defender<8140>siempre",
+"budget": 31
+},
+"1987132": {
+"en": "en#30#e11de0d73d94d968",
+"es": "Dar<8140>órdenes<8140>siempre<8140>a<8140>mano",
+"budget": 31
+},
+"1987196": {
+"en": "en#31#8140d94b84a4f0a6",
+"es": "Ver<8140>estado<8140>del<8140>grupo",
+"budget": 31
+},
+"1987260": {
+"en": "en#6#c0f85d6679730ccd",
+"es": "Repetir",
+"budget": 11
+},
+"1987284": {
+"en": "en#7#f32d0645a8333f8a",
+"es": "Armas",
+"budget": 11
+},
+"1987308": {
+"en": "en#4#0044062fff359f4c",
+"es": "Pistolas",
+"budget": 11
+},
+"1987332": {
+"en": "en#8#1ddf8ff57b56925d",
+"es": "Auto",
+"budget": 11
+},
+"1987356": {
+"en": "en#11#88d3e2963074d96e",
+"es": "Ajustar",
+"budget": 11
+},
+"1987380": {
+"en": "en#23#7a7de3fbc59614bd",
+"es": "Todos<8140>repiten<8140>su<8140>acción",
+"budget": 28
+},
+"1987438": {
+"en": "en#21#41700163873865c4",
+"es": "Todos<8140>usan<8140>su<8140>arma",
+"budget": 28
+},
+"1987496": {
+"en": "en#18#97a7ff73ccc04843",
+"es": "Todos<8140>usan<8140>su<8140>pistola",
+"budget": 28
+},
+"1987554": {
+"en": "en#27#eab16ef6006d251a",
+"es": "Usar<8140>acciones<8140>automáticas",
+"budget": 28
+},
+"1987612": {
+"en": "en#27#f1e3dfcf53c4f952",
+"es": "Ajustar<8140>acciones<8140>automáticas",
+"budget": 29
+},
+"1987696": {
+"en": "en#6#1b81f28b5afbfcaa",
+"es": "Ataque",
+"budget": 7
+},
+"1987712": {
+"en": "en#5#b301c10b3d0a20c4",
+"es": "Disparo",
+"budget": 7
+},
+"1987728": {
+"en": "en#5#ec9f630c8693bdec",
+"es": "Técnica",
+"budget": 7
+},
+"1987744": {
+"en": "en#7#05568bf8b6384fe3",
+"es": "Persona",
+"budget": 7
+},
+"1987760": {
+"en": "en#4#ecdda59aea5ee67d",
+"es": "Objeto",
+"budget": 7
+},
+"1987776": {
+"en": "en#5#6e66568583d15b8f",
+"es": "Defensa",
+"budget": 7
+},
+"1987792": {
+"en": "en#23#4414b7dba066f4a0",
+"es": "Atacar<8140>con<8140>tu<8140>arma",
+"budget": 28
+},
+"1987850": {
+"en": "en#20#8b4f1d0d5137fec6",
+"es": "Disparar<8140>con<8140>tu<8140>pistola",
+"budget": 28
+},
+"1987908": {
+"en": "en#26#254a92631bc522c0",
+"es": "Invocar<8140>a<8140>tu<8140>Persona",
+"budget": 28
+},
+"1987966": {
+"en": "en#22#4080ea3762851179",
+"es": "Cambiar<8140>de<8140>Persona",
+"budget": 28
+},
+"1988024": {
+"en": "en#11#4f3f937b3649f41a",
+"es": "Usar<8140>un<8140>objeto",
+"budget": 28
+},
+"1988082": {
+"en": "en#27#3a5dc48136dbafe8",
+"es": "Defenderte<8140>del<8140>enemigo",
+"budget": 28
+},
+"1988184": {
+"en": "en#36#89cb2cf4c5a3e98a",
+"es": "Si<8140>dejas<8140>el<8140>modo<8140>espejo<8140>como<8140>está,",
+"budget": 37
+},
+"1988260": {
+"en": "en#36#265e53fa3bd3f39c",
+"es": "se<8140>revertirá<8140>al<8140>acabar<8140>el<8140>combate.",
+"budget": 37
+},
+"1988336": {
+"en": "en#26#3b59ea3654b5eb25",
+"es": "¿Borrar<8140>el<8140>modo<8140>espejo?",
+"budget": 37
+},
+"1988412": {
+"en": "en#38#f7ff6ded95e9c1d1",
+"es": "Perderás<8140>los<8140>cambios.<8140>¿Continuar?",
+"budget": 39
+},
 "1989392": {
 "en": "en#18#cf3ad23ce866b4e1",
 "es": "¿Está<8140>bien<8140>así?",
@@ -253,6 +583,36 @@
 "en": "en#17#c2e896aae20b5e16",
 "es": "Ir<8140>al<8140>pasillo",
 "budget": 19
+},
+"2429456": {
+"en": "en#34#6dfea87153bbd3a5",
+"es": "¿Qué<8140>quieres<8140>escuchar?",
+"budget": 35
+},
+"2429528": {
+"en": "en#32#f6b30ee69a908fd6",
+"es": "¿Qué<8140>explicación<8140>quieres<8140>ver?",
+"budget": 35
+},
+"2429600": {
+"en": "en#32#f6b30ee69a908fd6",
+"es": "¿Qué<8140>explicación<8140>quieres<8140>ver?",
+"budget": 35
+},
+"2429672": {
+"en": "en#32#f6b30ee69a908fd6",
+"es": "¿Qué<8140>explicación<8140>quieres<8140>ver?",
+"budget": 35
+},
+"2429744": {
+"en": "en#32#f6b30ee69a908fd6",
+"es": "¿Qué<8140>explicación<8140>quieres<8140>ver?",
+"budget": 35
+},
+"2429816": {
+"en": "en#32#f6b30ee69a908fd6",
+"es": "¿Qué<8140>explicación<8140>quieres<8140>ver?",
+"budget": 35
 },
 "2433992": {
 "en": "en#3#7ceca51fcafe4256",

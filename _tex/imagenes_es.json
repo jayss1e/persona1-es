@@ -1671,6 +1671,61 @@
   ]
  },
  {
+  "archivo": "/PSP_GAME/USRDIR/pack/bt_menu.bin",
+  "gim": 10,
+  "contorno": true,
+  "etiquetas": [
+   {
+    "en": "en#79dae1a2df30be9d",
+    "caja": [
+     0,
+     0,
+     32,
+     16
+    ],
+    "es": "Enojo",
+    "cap": 8,
+    "arriba": 4
+   },
+   {
+    "en": "en#06cc8846d72a56a5",
+    "caja": [
+     34,
+     0,
+     67,
+     16
+    ],
+    "es": "Feliz",
+    "cap": 8,
+    "arriba": 4
+   },
+   {
+    "en": "en#1fd5aa527548b67d",
+    "caja": [
+     71,
+     0,
+     103,
+     16
+    ],
+    "es": "Interés",
+    "cap": 8,
+    "arriba": 4
+   },
+   {
+    "en": "en#4d1a57530b5a68b5",
+    "caja": [
+     105,
+     0,
+     140,
+     16
+    ],
+    "es": "Miedo",
+    "cap": 8,
+    "arriba": 4
+   }
+  ]
+ },
+ {
   "archivo": "/PSP_GAME/USRDIR/pack/vel_pack.bin",
   "gim": 1,
   "etiquetas": [

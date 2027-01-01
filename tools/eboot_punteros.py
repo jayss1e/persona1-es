@@ -13,6 +13,27 @@ ELF_DESP = 0xC0          # desplazamiento de archivo = vaddr + 0xC0 en ambos seg
 SEGMENTOS = (0x0, 0x263900)
 
 
+def punteros32(elf):
+    """[(donde, destino)] de cada puntero de 32 bits (R_MIPS_32), en desplazamientos
+    de archivo. Son los que se pueden mover cambiando solo esa palabra."""
+    shoff, = struct.unpack_from("<I", elf, 0x20)
+    shnum, = struct.unpack_from("<H", elf, 0x30)
+    out = []
+    for k in range(shnum):
+        _, typ, _, _, off, size = struct.unpack_from("<IIIIII", elf, shoff + 40 * k)
+        if typ != 0x700000A0:
+            continue
+        for p in range(off, off + size, 8):
+            r_off, info = struct.unpack_from("<II", elf, p)
+            base_ofs, base_dst = (info >> 8) & 0xFF, (info >> 16) & 0xFF
+            if info & 0xFF != 2 or base_ofs > 1 or base_dst > 1:
+                continue
+            donde = r_off + SEGMENTOS[base_ofs] + ELF_DESP
+            w, = struct.unpack_from("<I", elf, donde)
+            out.append((donde, w + SEGMENTOS[base_dst] + ELF_DESP))
+    return out
+
+
 def destinos(elf):
     """Conjunto de desplazamientos de archivo a los que apunta alguna relocación."""
     shoff, = struct.unpack_from("<I", elf, 0x20)

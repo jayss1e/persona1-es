@@ -72,7 +72,10 @@ def parse_gim(g):
             dp=p+16
             hsize=u32(g,dp); fmt=u16(g,dp+4); order=u16(g,dp+6)
             w=u16(g,dp+8); h=u16(g,dp+10)
-            pix=dp+hsize
+            # los pixeles empiezan en el campo +0x1C, no al final de la cabecera
+            # (hsize): en cm_menu.bin valen 0x40 y 0x30, y leer desde hsize corre
+            # la imagen 16 bytes (issue #5).
+            pix=dp+u32(g,dp+0x1C)
             blk={'fmt':fmt,'order':order,'w':w,'h':h,'pix':pix,'end':p+blksize}
             if typ==0x04: img=blk
             else: pal=blk

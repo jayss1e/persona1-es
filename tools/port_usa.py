@@ -149,8 +149,10 @@ class Elf:
                 self.text = (off, off + tam)
         # punteros: palabras con reubicación R_MIPS_32 (tipo 2). Las secciones de
         # reubicación de PSP son del tipo 0x700000A0. r_info trae el tipo en el
-        # byte bajo y en el siguiente el segmento al que se suma r_offset.
-        self.punteros = set()
+        # byte bajo, en el siguiente el segmento al que se suma r_offset y en el
+        # tercero el segmento al que es relativo el valor guardado: los punteros a
+        # textos del segmento de datos no guardan la dirección completa.
+        self.punteros = {}   # posición en el archivo -> segmento del valor
         for k in range(shnum):
             _, tipo, _, _, off, tam = struct.unpack_from("<IIIIII", datos, shoff + 40 * k)
             if tipo != 0x700000A0:
@@ -159,7 +161,7 @@ class Elf:
                 r_offset, r_info = struct.unpack_from("<II", datos, j)
                 if r_info & 0xFF == 2:
                     base = self.seg[(r_info >> 8) & 0xFF]
-                    self.punteros.add(base[0] + r_offset)
+                    self.punteros[base[0] + r_offset] = (r_info >> 16) & 0xFF
 
     def segmento(self, off):
         """Índice del segmento que contiene el byte `off` del archivo, o None."""
@@ -228,13 +230,13 @@ class Mapa:
             r = self.buscar(off, off + 48, contexto=0)
         return r
 
-    def direccion(self, vaddr):
-        """Dirección USA de una dirección de memoria europea."""
-        off = self.eu.a_archivo(vaddr)
+    def direccion(self, valor, k=0):
+        """Valor USA de un puntero europeo relativo al segmento k."""
+        off = self.eu.a_archivo(valor + self.eu.seg[k][1])
         if off is None:
             return None
         nuevo = self.posicion(off)
-        return None if nuevo is None else self.us.a_direccion(nuevo)
+        return None if nuevo is None else self.us.a_direccion(nuevo) - self.us.seg[k][1]
 
 
 def portar_eboot(eboot_eu_trad, errores):
@@ -294,14 +296,14 @@ def portar_eboot(eboot_eu_trad, errores):
             n_texto += 1
         for p in sorted(palabras):
             q = destino + p - ini
-            if q not in us.punteros:
+            if us.punteros.get(q) != eu.punteros[p]:
                 errores.append(f"EBOOT: 0x{p:X} es puntero en la europea y 0x{q:X} no lo es en la USA")
                 continue
             viejo, nuevo = eu.palabra(p), struct.unpack_from("<I", trad, p)[0]
-            if mapa.direccion(viejo) != us.palabra(q):
+            if mapa.direccion(viejo, eu.punteros[p]) != us.palabra(q):
                 errores.append(f"EBOOT: el puntero 0x{p:X} no corresponde al de la USA 0x{q:X}")
                 continue
-            convertido = mapa.direccion(nuevo)
+            convertido = mapa.direccion(nuevo, eu.punteros[p])
             if convertido is None:
                 errores.append(f"EBOOT: no se pudo convertir el puntero 0x{p:X} -> 0x{nuevo:X}")
                 continue

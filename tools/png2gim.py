@@ -33,7 +33,7 @@ def _blocks(g):
         typ=u16(g,p); blksize=u32(g,p+4); nextoff=u32(g,p+8)
         if typ in (0x04,0x05):
             dp=p+16; hsize=u32(g,dp); fmt=u16(g,dp+4); order=u16(g,dp+6)
-            w=u16(g,dp+8); h=u16(g,dp+10); pix=dp+hsize
+            w=u16(g,dp+8); h=u16(g,dp+10); pix=dp+u32(g,dp+0x1C)  # no hsize: ver gim2png.parse_gim
             blk={'fmt':fmt,'order':order,'w':w,'h':h,'pix':pix}
             if typ==0x04: img=blk
             else: pal=blk

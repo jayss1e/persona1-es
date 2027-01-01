@@ -28,6 +28,9 @@ LA ESPECIFICACION (_tex/imagenes_es.json)
     "espaciado": px     espacio extra entre letras, el mismo en todas las
                         etiquetas del GIM (ver espaciado_comun)
     "color": [r, g, b]  si la paleta trae otros colores, solo se escribe con este
+    "contorno": true    para letras grises con borde negro (bt_menu 10, las emociones
+                        de la negociación): la paleta trae negros transparentes para
+                        el borde y grises opacos para la letra (ver escribir_contorno)
     "centrar": true     (en la etiqueta) la centra en su caja
 
 FUENTE
@@ -51,7 +54,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gim2png import unswizzle, pal_entry, palsize
 from png2gim import swizzle
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 SPEC = os.path.join(ROOT, "_tex", "imagenes_es.json")
 OFFS = json.load(open(os.path.join(ROOT, "scripts", "iso_offsets.json")))
@@ -89,7 +92,7 @@ def gims(d):
 class Tira:
     """Un GIM de 4 bits como matriz de indices de paleta."""
 
-    def __init__(self, g, color=None):
+    def __init__(self, g, color=None, contorno=False):
         self.g = bytearray(g)
         p, self.img, self.pal = 0x10, None, None
         while p + 16 <= len(g):
@@ -121,7 +124,7 @@ class Tira:
         # Con color, la paleta puede traer otros colores (el aviso legal de la
         # pantalla de título trae negros que no usa) y solo se escribe con los
         # índices de ese color o transparentes.
-        if color is None and len(colores) > 1:
+        if color is None and len(colores) > 1 and not contorno:
             raise ValueError(f"la paleta no es de un solo color: {sorted(colores)}")
         self.validos = [i for i, c in enumerate(self.paleta)
                         if color is None or tuple(c[:3]) == tuple(color) or not c[3]]
@@ -280,12 +283,51 @@ def espaciado_comun(t, item):
 
 
 def tira(g, item):
-    return Tira(g, item.get("color"))
+    return Tira(g, item.get("color"), item.get("contorno", False))
+
+
+def escribir_contorno(t, e):
+    """Dibuja e["es"] en gris claro con borde negro de ~1 px, centrado en su caja. La
+    etiqueta debe traer "cap" (alto de mayúscula) y "arriba" (fila donde empieza):
+    medir_cap no sirve aquí porque el borde también cuenta como tinta."""
+    x0, y0, x1, y1 = e["caja"]
+    transparente = min(range(16), key=lambda i: t.paleta[i][3])
+    bordes = [i for i, c in enumerate(t.paleta) if c[:3] == t.paleta[0][:3] and c[3] < 250]
+    letras = [i for i, c in enumerate(t.paleta) if c[3] > 250]
+    claro = max(t.paleta[i][0] for i in letras)
+    for ancho_fuente in ANCHOS_FUENTE:
+        f, arriba = fuente(e["cap"], ancho_fuente)
+        w = medida(e["es"], f, 0)
+        if w <= x1 - x0 - 2:
+            break
+    else:
+        raise ValueError(f"{e['es']!r} mide {w} px y la caja {x1 - x0 - 2} sin el borde")
+    im = Image.new("L", ((x1 - x0) * ESCALA, (y1 - y0) * ESCALA))
+    izq = round((x1 - x0 - w) / 2) * ESCALA - f.getbbox(e["es"])[0]
+    ImageDraw.Draw(im).text((izq, (e["arriba"] - y0) * ESCALA - arriba), e["es"], font=f, fill=255)
+    chica = (x1 - x0, y1 - y0)
+    letra = im.resize(chica, Image.BOX)
+    borde = ImageChops.lighter(im.filter(ImageFilter.MaxFilter(2 * ESCALA + 1)), im).resize(chica, Image.BOX)
+    for y in range(chica[1]):
+        for x in range(chica[0]):
+            tinta, sombra = letra.getpixel((x, y)), borde.getpixel((x, y))
+            if tinta > 20:
+                gris = claro * min(1, tinta / 200)
+                i = min(letras, key=lambda i: abs(t.paleta[i][0] - gris))
+            elif sombra > 10:
+                i = min(bordes, key=lambda i: abs(t.paleta[i][3] - sombra * 0.75))
+            else:
+                i = transparente
+            t.idx[y0 + y][x0 + x] = i
 
 
 def editar(t, item, errores=None):
     """Escribe las etiquetas de item en la tira. Si errores es una lista, las que no
     caben se anotan ahi y se saltan; si no, se lanza la excepcion."""
+    if item.get("contorno"):
+        for e in item["etiquetas"]:
+            escribir_contorno(t, e)
+        return
     serif = item.get("fuente") == "serif"
     espaciado, anchos = espaciado_comun(t, item)
     for e in item["etiquetas"]:
